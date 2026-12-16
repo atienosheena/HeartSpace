@@ -1,0 +1,115 @@
+```django
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mood Tracker | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="journal-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="mood-main">
+
+        <section class="mood-welcome">
+            <div>
+                <span class="mood-eyebrow">YOUR EMOTIONAL WELLBEING</span>
+                <h1>How are you feeling today? ♡</h1>
+                <p>
+                    Every emotion deserves to be acknowledged.
+                    Take a moment to check in with yourself,
+                    understand your feelings and track your emotional journey.
+                </p>
+
+                <a href="{% url 'add_mood' %}" class="mood-record-btn">
+                    + Record Today's Mood
+                </a>
+            </div>
+
+            <div class="mood-welcome-decoration">☁</div>
+        </section>
+
+        <section class="mood-history-section">
+
+            <div class="mood-section-heading">
+                <div>
+                    <h2>Your Mood History</h2>
+                    <p>Look back and see how you've been feeling.</p>
+                </div>
+
+                <span class="mood-history-count">
+                    {{ moods.count }} Records
+                </span>
+            </div>
+
+            <div class="mood-history-grid">
+
+                {% for entry in moods %}
+
+                    <article class="mood-history-card">
+
+                        <div class="mood-card-top">
+                            <span class="mood-card-symbol">♡</span>
+
+                            <span class="mood-card-date">
+                                {{ entry.created_at|date:"d M Y" }}
+                            </span>
+                        </div>
+
+                        <h3>{{ entry.mood }}</h3>
+
+                        <p class="mood-card-time">
+                            {{ entry.created_at|date:"H:i" }}
+                        </p>
+
+                        <div class="mood-card-divider"></div>
+
+                        {% if entry.reason %}
+                            <p class="mood-card-reason">
+                                {{ entry.reason }}
+                            </p>
+                        {% else %}
+                            <p class="mood-card-reason mood-no-reason">
+                                No additional notes.
+                            </p>
+                        {% endif %}
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="mood-empty-state">
+                        <div class="mood-empty-icon">♡</div>
+
+                        <h2>Your mood journey starts here</h2>
+
+                        <p>
+                            You haven't recorded any moods yet.
+                            Start by taking a moment to reflect on how
+                            you're feeling today.
+                        </p>
+
+                        <a href="{% url 'add_mood' %}" class="mood-record-btn">
+                            Record Your First Mood
+                        </a>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <div class="mood-dashboard-back">
+            <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
+```

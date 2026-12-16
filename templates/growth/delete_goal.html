@@ -1,0 +1,66 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Goal | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="growth-delete-container">
+
+        <div class="growth-delete-header">
+            <span class="growth-delete-icon">⚠️</span>
+            <h1>Delete This Goal?</h1>
+            <p>Are you sure you want to remove this goal? This action cannot be undone.</p>
+        </div>
+
+        <div class="growth-delete-card">
+
+            <h2>{{ goal.title }}</h2>
+
+            <p class="growth-delete-description">
+                {{ goal.description|default:"No description provided." }}
+            </p>
+
+            <div class="growth-delete-details">
+                <p>
+                    <strong>Category:</strong> {{ goal.category }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong> {{ goal.status }}
+                </p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="growth-delete-actions">
+
+                    <button type="submit" class="growth-delete-button">
+                        Yes, Delete Goal
+                    </button>
+
+                    <a href="{% url 'growth_list' %}" class="growth-cancel">
+                        No, Keep Goal
+                    </a>
+
+                </div>
+            </form>
+
+        </div>
+
+        <p class="growth-delete-footer">
+            Your personal growth journey is important. Take your time. 💚
+        </p>
+
+    </main>
+
+</body>
+</html>

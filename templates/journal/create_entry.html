@@ -1,0 +1,128 @@
+```django
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Journal Entry | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="journal-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="journal-form-main">
+
+        <div class="journal-form-heading">
+            <a href="{% url 'journal_list' %}" class="journal-form-back">
+                ← Back to My Journal
+            </a>
+
+            <span class="journal-form-icon">✎</span>
+
+            <h1>Your Thoughts, Your Space</h1>
+
+            <p>
+                Take a moment for yourself. Write freely, reflect on your
+                experiences and remember that every feeling matters.
+            </p>
+        </div>
+
+        <div class="journal-form-card">
+
+            <div class="journal-form-intro">
+                <h2>New Journal Entry</h2>
+                <p>There is no right or wrong way to express yourself.</p>
+            </div>
+
+            <form method="POST" class="journal-entry-form">
+                {% csrf_token %}
+
+                <div class="journal-form-group">
+                    <label for="title">Entry Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Give your reflection a title..."
+                        required
+                    >
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="situation">What happened?</label>
+                    <textarea
+                        id="situation"
+                        name="situation"
+                        placeholder="Describe what happened..."
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="feelings">How did you feel?</label>
+                    <textarea
+                        id="feelings"
+                        name="feelings"
+                        placeholder="Put your feelings into words. How did the experience make you feel?"
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="possible_solution">
+                        What could be a possible solution?
+                    </label>
+                    <textarea
+                        id="possible_solution"
+                        name="possible_solution"
+                        placeholder="What could help make the situation better?"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="action_taken">What action did you take?</label>
+                    <textarea
+                        id="action_taken"
+                        name="action_taken"
+                        placeholder="What did you do about the situation?"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="outcome">What was the outcome?</label>
+                    <textarea
+                        id="outcome"
+                        name="outcome"
+                        placeholder="How did things turn out?"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="journal-form-actions">
+                    <a href="{% url 'journal_list' %}" class="journal-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="journal-save-btn">
+                        Save Journal Entry
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <p class="journal-form-privacy">
+            ♡ Your journal is private and belongs to you.
+        </p>
+
+    </main>
+
+</body>
+</html>

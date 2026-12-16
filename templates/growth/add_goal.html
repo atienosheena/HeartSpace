@@ -1,0 +1,89 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Goal | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="growth-form-container">
+
+        <div class="growth-form-header">
+            <span class="growth-form-icon">🌱</span>
+            <h1>Create a Personal Goal</h1>
+            <p>Every meaningful change begins with a small step. Set a goal and give yourself something to work towards.</p>
+        </div>
+
+        <form method="POST" class="growth-form">
+
+            {% csrf_token %}
+
+            <div class="growth-input-group">
+                <label for="title">Goal Title</label>
+                <input
+                    type="text"
+                    name="title"
+                    id="title"
+                    placeholder="e.g. Improve my communication skills"
+                    maxlength="200"
+                    required
+                >
+                <small>Give your goal a clear and meaningful title.</small>
+            </div>
+
+            <div class="growth-input-group">
+                <label for="description">Description</label>
+                <textarea
+                    name="description"
+                    id="description"
+                    rows="5"
+                    placeholder="Describe what you want to achieve and why it matters to you..."
+                ></textarea>
+                <small>Write a little more about what you hope to accomplish.</small>
+            </div>
+
+            <div class="growth-input-group">
+                <label for="category">Goal Category</label>
+                <select name="category" id="category" required>
+                    {% for value, label in categories %}
+                        <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="growth-input-group">
+                <label for="target_date">Target Date <span>(Optional)</span></label>
+                <input
+                    type="date"
+                    name="target_date"
+                    id="target_date"
+                >
+                <small>Choose a date you'd like to work towards.</small>
+            </div>
+
+            <div class="growth-form-buttons">
+                <button type="submit" class="growth-button">
+                    Save My Goal
+                </button>
+
+                <a href="{% url 'growth_list' %}" class="growth-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+        <p class="growth-form-footer">
+            Remember, progress takes time. Be patient with yourself. 💚
+        </p>
+
+    </main>
+
+</body>
+</html>

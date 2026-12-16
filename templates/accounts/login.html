@@ -1,0 +1,84 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <header class="navbar">
+        <a href="/" class="logo">♡ HeartSpace</a>
+        <a href="/" class="login">Back to Home</a>
+    </header>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">♡</div>
+
+            <span class="eyebrow">WELCOME BACK</span>
+
+            <h1>Good to see you again.</h1>
+
+            <p class="auth-description">
+                Your personal space is waiting.
+                Log in to continue your journey of reflection and growth.
+            </p>
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username
+                    </label>
+                    {{ form.username }}
+
+                    {% for error in form.username.errors %}
+                        <small class="error-message">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
+                    {{ form.password }}
+
+                    {% for error in form.password.errors %}
+                        <small class="error-message">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Log In →
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create Account</a>
+            </p>
+
+            <p class="privacy-note">
+                ♡ Welcome back to your safe space.
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

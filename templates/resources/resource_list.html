@@ -1,0 +1,114 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Resources | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="resources-container">
+
+        <section class="resources-hero">
+            <span class="resources-hero-icon">♡</span>
+            <h1>Relationship Resources</h1>
+            <p>
+                A space to learn, reflect and discover practical ways
+                to build healthier relationships and a healthier you.
+            </p>
+        </section>
+
+        <section class="resources-filter-section">
+
+            <div class="resources-section-heading">
+                <div>
+                    <h2>Explore and Learn</h2>
+                    <p>Find guidance for the things that matter to you.</p>
+                </div>
+            </div>
+
+            <form method="GET" class="resources-filter-form">
+
+                <div class="resources-filter-field">
+                    <label for="category">Choose a category</label>
+
+                    <select name="category" id="category">
+                        <option value="">All Categories</option>
+
+                        {% for value, label in categories %}
+                            <option value="{{ value }}"
+                                {% if selected_category == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="resources-filter-button">
+                    Filter Resources
+                </button>
+
+                {% if selected_category %}
+                    <a href="{% url 'resource_list' %}" class="resources-reset-button">
+                        Clear Filter
+                    </a>
+                {% endif %}
+
+            </form>
+
+        </section>
+
+        <section class="resources-grid">
+
+            {% for resource in resources %}
+
+                <article class="resource-card">
+
+                    <span class="resource-category">
+                        {{ resource.get_category_display }}
+                    </span>
+
+                    <h3>{{ resource.title }}</h3>
+
+                    <p>{{ resource.summary }}</p>
+
+                    <a href="{% url 'resource_detail' resource.id %}"
+                       class="resource-read-more">
+                        Read Article <span>→</span>
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="resources-empty">
+                    <span>♡</span>
+                    <h3>No resources found</h3>
+                    <p>
+                        There are no resources in this category yet.
+                        Try selecting another category.
+                    </p>
+                    <a href="{% url 'resource_list' %}">
+                        View All Resources
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <div class="resources-back">
+            <a href="{% url 'dashboard' %}">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

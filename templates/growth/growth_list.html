@@ -1,0 +1,166 @@
+```django
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Growth | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="journal-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="growth-container">
+
+        <section class="growth-welcome">
+            <div>
+                <span class="growth-eyebrow">YOUR JOURNEY, YOUR PACE</span>
+                <h1>Personal Growth 🌱</h1>
+                <p>
+                    Every small step counts. Set meaningful goals,
+                    celebrate your progress and become the person
+                    you want to be.
+                </p>
+
+                <a href="{% url 'add_goal' %}" class="growth-button">
+                    + Create a New Goal
+                </a>
+            </div>
+
+            <div class="growth-decoration">🌿</div>
+        </section>
+
+        <section class="growth-summary-section">
+
+            <div class="growth-section-heading">
+                <h2>Your Growth Overview</h2>
+                <p>A little progress is still progress.</p>
+            </div>
+
+            <div class="growth-summary">
+
+                <div class="growth-card">
+                    <span class="growth-stat-icon">🎯</span>
+                    <h3>{{ total_goals }}</h3>
+                    <p>Total Goals</p>
+                </div>
+
+                <div class="growth-card">
+                    <span class="growth-stat-icon">🌱</span>
+                    <h3>{{ in_progress_goals }}</h3>
+                    <p>In Progress</p>
+                </div>
+
+                <div class="growth-card">
+                    <span class="growth-stat-icon">🏆</span>
+                    <h3>{{ completed_goals }}</h3>
+                    <p>Completed</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="growth-goals-section">
+
+            <div class="growth-actions">
+                <div>
+                    <h2>Your Personal Goals</h2>
+                    <p>Keep working towards the things that matter to you.</p>
+                </div>
+
+                <a href="{% url 'add_goal' %}" class="growth-button">
+                    + Add New Goal
+                </a>
+            </div>
+
+            <div class="growth-goals">
+
+                {% for goal in goals %}
+
+                    <article class="goal-card">
+
+                        <div class="goal-top">
+                            <span class="goal-category">
+                                {{ goal.category }}
+                            </span>
+
+                            <span class="goal-status
+                                {% if goal.status == 'Completed' %}
+                                    status-completed
+                                {% elif goal.status == 'In Progress' %}
+                                    status-progress
+                                {% else %}
+                                    status-not-started
+                                {% endif %}">
+                                {{ goal.status }}
+                            </span>
+                        </div>
+
+                        <h3>{{ goal.title }}</h3>
+
+                        <p class="goal-description">
+                            {{ goal.description|default:"No description added." }}
+                        </p>
+
+                        <div class="goal-details">
+                            {% if goal.target_date %}
+                                <span>
+                                    <strong>Target date:</strong>
+                                    {{ goal.target_date|date:"d M Y" }}
+                                </span>
+                            {% else %}
+                                <span>No target date set</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="goal-links">
+                            <a href="{% url 'edit_goal' goal.id %}"
+                               class="goal-edit-btn">
+                                Edit Goal
+                            </a>
+
+                            <a href="{% url 'delete_goal' goal.id %}"
+                               class="goal-delete-btn">
+                                Delete
+                            </a>
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="growth-empty">
+                        <div class="growth-empty-icon">🌱</div>
+
+                        <h3>Your growth journey starts here.</h3>
+
+                        <p>
+                            You haven't created any goals yet.
+                            Start with one small step and work towards
+                            becoming your best self.
+                        </p>
+
+                        <a href="{% url 'add_goal' %}" class="growth-button">
+                            Create Your First Goal
+                        </a>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <div class="growth-back">
+            <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
+```

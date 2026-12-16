@@ -1,0 +1,108 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journal | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="journal-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="journal-main">
+
+        <section class="journal-welcome">
+            <div>
+                <span class="eyebrow">YOUR PRIVATE SPACE</span>
+                <h1>My Journal</h1>
+                <p>
+                    A safe space to express yourself, understand your feelings,
+                    reflect on your experiences and celebrate your growth.
+                </p>
+            </div>
+
+            <div class="journal-decoration">✎</div>
+        </section>
+
+        <section class="journal-toolbar">
+            <div>
+                <h2>Your Reflections</h2>
+                <p>Your thoughts, your experiences, your journey.</p>
+            </div>
+
+            <a href="{% url 'create_entry' %}" class="journal-create-btn">
+                + Write New Entry
+            </a>
+        </section>
+
+        <section class="journal-entry-grid">
+
+            {% for entry in entries %}
+
+                <article class="journal-entry-card">
+
+                    <div class="journal-entry-top">
+                        <span class="journal-entry-icon">♡</span>
+                        <span class="journal-entry-date">
+                            {{ entry.created_at|date:"d M Y" }}
+                        </span>
+                    </div>
+
+                    <h3>{{ entry.title }}</h3>
+
+                    <p class="journal-entry-preview">
+                        {{ entry.situation|truncatewords:25 }}
+                    </p>
+
+                    <div class="journal-entry-actions">
+
+                        <a href="{% url 'edit_entry' entry.id %}"
+                           class="journal-edit-btn">
+                            Edit Entry
+                        </a>
+
+                        <a href="{% url 'delete_entry' entry.id %}"
+                           class="journal-delete-btn">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="journal-empty">
+
+                    <div class="journal-empty-icon">✧</div>
+
+                    <h2>Your journal is waiting for you.</h2>
+
+                    <p>
+                        Every reflection is a step towards understanding yourself.
+                        Start writing whenever you're ready.
+                    </p>
+
+                    <a href="{% url 'create_entry' %}"
+                       class="journal-create-btn">
+                        Write Your First Entry
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <div class="journal-back">
+            <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

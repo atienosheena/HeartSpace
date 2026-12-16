@@ -1,0 +1,242 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <header class="dashboard-navbar">
+        <div class="dashboard-user">
+            <span>Welcome, {{ request.user.username }}</span>
+            <div class="user-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-welcome">
+            <div>
+                <span class="eyebrow">YOUR PERSONAL SPACE</span>
+                <h1>Hello, {{ request.user.username }} ♡</h1>
+                <p>
+                    Welcome to your safe space. Take a moment for yourself,
+                    reflect on your journey and keep growing.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">✿</div>
+        </section>
+
+        <section class="daily-reminder">
+            <div class="reminder-icon">♡</div>
+            <div>
+                <span>A LITTLE REMINDER</span>
+                <h3>You deserve patience, understanding and peace.</h3>
+                <p>Remember to give yourself the same kindness you give others.</p>
+            </div>
+        </section>
+
+        <!-- PERSONAL STATISTICS -->
+        <section class="dashboard-section">
+            <div class="dashboard-section-heading">
+                <div>
+                    <span class="eyebrow">YOUR PROGRESS</span>
+                    <h2>Your HeartSpace at a glance</h2>
+                    <p>Take a look at the steps you've taken so far.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">▤</div>
+                    <h3>{{ journal_count }}</h3>
+                    <p>Journal Entries</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">♡</div>
+                    <h3>{{ mood_count }}</h3>
+                    <p>Moods Recorded</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">↗</div>
+                    <h3>{{ goal_count }}</h3>
+                    <p>Growth Goals</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">✓</div>
+                    <h3>{{ completed_goals }}</h3>
+                    <p>Goals Completed</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">✧</div>
+                    <h3>{{ chat_count }}</h3>
+                    <p>Conversations</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">☼</div>
+                    <h3>{{ resource_count }}</h3>
+                    <p>Available Resources</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- RECENT ACTIVITY -->
+        <section class="dashboard-section">
+            <div class="dashboard-section-heading">
+                <div>
+                    <span class="eyebrow">YOUR JOURNEY</span>
+                    <h2>Recent Activity</h2>
+                    <p>Some of your latest reflections and progress.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <h3>Recent Journal Entries</h3>
+
+                    {% for entry in recent_journals %}
+                        <p>
+                            {{ entry.title }}
+                            <small>{{ entry.created_at|date:"d M Y" }}</small>
+                        </p>
+                    {% empty %}
+                        <p>No journal entries yet.</p>
+                    {% endfor %}
+
+                    <a href="{% url 'journal_list' %}" class="dashboard-link">
+                        View Journal →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Recent Moods</h3>
+
+                    {% for mood in recent_moods %}
+                        <p>
+                            {{ mood.mood }}
+                            <small>{{ mood.created_at|date:"d M Y" }}</small>
+                        </p>
+                    {% empty %}
+                        <p>No moods recorded yet.</p>
+                    {% endfor %}
+
+                    <a href="{% url 'mood_list' %}" class="dashboard-link">
+                        View Mood History →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Recent Growth Goals</h3>
+
+                    {% for goal in recent_goals %}
+                        <p>
+                            {{ goal.title }}
+                            <small>{{ goal.get_status_display }}</small>
+                        </p>
+                    {% empty %}
+                        <p>No growth goals added yet.</p>
+                    {% endfor %}
+
+                    <a href="{% url 'growth_list' %}" class="dashboard-link">
+                        View Growth Goals →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- HEARTSPACE TOOLS -->
+        <section class="dashboard-section">
+            <div class="dashboard-section-heading">
+                <div>
+                    <span class="eyebrow">YOUR TOOLS</span>
+                    <h2>Explore your HeartSpace</h2>
+                    <p>Choose a space that meets your needs today.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">✧</div>
+                    <h3>AI Relationship Companion</h3>
+                    <p>Talk through your thoughts, explore challenges and receive supportive guidance.</p>
+                    <a href="{% url 'chat_home' %}" class="dashboard-link">
+                        Start a conversation →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">▤</div>
+                    <h3>Private Journal</h3>
+                    <p>Write about your experiences, feelings, challenges and personal reflections.</p>
+                    <a href="{% url 'journal_list' %}" class="dashboard-link">
+                        Open My Journal →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">♡</div>
+                    <h3>Mood Tracker</h3>
+                    <p>Check in with your emotions and understand how your feelings change over time.</p>
+                    <a href="{% url 'mood_list' %}" class="dashboard-link">
+                        Open Mood Tracker →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">↗</div>
+                    <h3>Personal Growth</h3>
+                    <p>Reflect on your experiences, recognise your progress and celebrate your growth.</p>
+                    <a href="{% url 'growth_list' %}" class="dashboard-link">
+                        Explore Your Growth →
+                    </a>
+                </article>
+
+                <article class="dashboard-card">
+                    <div class="dashboard-card-icon">☼</div>
+                    <h3>Relationship Resources</h3>
+                    <p>Find communication tips, conversation starters and helpful relationship guidance.</p>
+                    <a href="{% url 'resource_list' %}" class="dashboard-link">
+                        Explore Resources →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="dashboard-bottom">
+            <h2>Make time for yourself.</h2>
+            <p>
+                Every small step towards understanding yourself
+                is a step worth celebrating.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <a href="/" class="logo">♡ HeartSpace</a>
+        <p>A safe space to talk, reflect and grow.</p>
+    </footer>
+
+</body>
+</html>

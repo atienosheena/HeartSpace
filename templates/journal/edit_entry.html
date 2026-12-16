@@ -1,0 +1,121 @@
+```django
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Journal Entry | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="journal-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="journal-form-main">
+
+        <div class="journal-form-heading">
+
+            <a href="{% url 'journal_list' %}" class="journal-form-back">
+                ← Back to My Journal
+            </a>
+
+            <span class="journal-form-icon">✎</span>
+
+            <h1>Update Your Reflection</h1>
+
+            <p>
+                Your thoughts can change as you grow. Take this opportunity
+                to update your reflection and record what matters to you now.
+            </p>
+
+        </div>
+
+        <div class="journal-form-card">
+
+            <div class="journal-form-intro">
+                <h2>Editing Existing Entry</h2>
+                <p>Make the changes you need and save your updated entry.</p>
+            </div>
+
+            <form method="POST" class="journal-entry-form">
+                {% csrf_token %}
+
+                <div class="journal-form-group">
+                    <label for="title">Entry Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        value="{{ entry.title }}"
+                        required
+                    >
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="situation">What happened?</label>
+                    <textarea
+                        id="situation"
+                        name="situation"
+                        rows="5"
+                        required>{{ entry.situation }}</textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="feelings">How did you feel?</label>
+                    <textarea
+                        id="feelings"
+                        name="feelings"
+                        rows="5"
+                        required>{{ entry.feelings }}</textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="possible_solution">What could be a possible solution?</label>
+                    <textarea
+                        id="possible_solution"
+                        name="possible_solution"
+                        rows="4">{{ entry.possible_solution }}</textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="action_taken">What action did you take?</label>
+                    <textarea
+                        id="action_taken"
+                        name="action_taken"
+                        rows="4">{{ entry.action_taken }}</textarea>
+                </div>
+
+                <div class="journal-form-group">
+                    <label for="outcome">What was the outcome?</label>
+                    <textarea
+                        id="outcome"
+                        name="outcome"
+                        rows="4">{{ entry.outcome }}</textarea>
+                </div>
+
+                <div class="journal-form-actions">
+
+                    <a href="{% url 'journal_list' %}" class="journal-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="journal-save-btn">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <p class="journal-form-privacy">
+            ♡ Your journal is private and belongs to you.
+        </p>
+
+    </main>
+
+</body>
+</html>

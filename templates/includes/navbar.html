@@ -1,0 +1,30 @@
+<nav class="main-navbar">
+
+    <a href="{% url 'dashboard' %}" class="nav-logo">
+        ♡ HeartSpace
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+
+        <a href="{% url 'journal_list' %}">Journal</a>
+
+        <a href="{% url 'mood_list' %}">Mood Tracker</a>
+
+        <a href="{% url 'chat_home' %}">Companion</a>
+
+        <a href="{% url 'growth_list' %}">Personal Growth</a>
+
+        <a href="{% url 'resource_list' %}">Resources</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</nav>

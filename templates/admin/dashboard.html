@@ -1,0 +1,91 @@
+
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<div class="heartspace-dashboard">
+
+    <h1>HeartSpace Overview</h1>
+
+    <p class="dashboard-intro">
+        Welcome to your HeartSpace management centre.
+        Here's an overview of your platform.
+    </p>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <h3>Registered Users</h3>
+            <p>{{ total_users }}</p>
+            <a href="{% url 'admin:auth_user_changelist' %}">
+                Manage Users
+            </a>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Chat Conversations</h3>
+            <p>{{ total_sessions }}</p>
+            <a href="{% url 'admin:chatbot_chatsession_changelist' %}">
+                View Conversations
+            </a>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Chat Messages</h3>
+            <p>{{ total_messages }}</p>
+            <a href="{% url 'admin:chatbot_chatmessage_changelist' %}">
+                View Messages
+            </a>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Relationship Resources</h3>
+            <p>{{ total_resources }}</p>
+            <a href="{% url 'admin:resources_relationshipresource_changelist' %}">
+                Manage Resources
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="recent-activity">
+
+    <h2>Recent Activity</h2>
+
+    <div class="activity-grid">
+
+        <div class="activity-card">
+            <h3>Recent Chat Conversations</h3>
+
+            {% for session in recent_sessions %}
+                <div class="activity-item">
+                    <strong>{{ session.title }}</strong>
+                    <p>User: {{ session.user.username }}</p>
+                    <small>{{ session.updated_at|date:"d M Y, H:i" }}</small>
+                </div>
+            {% empty %}
+                <p>No chat conversations yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="activity-card">
+            <h3>Recently Added Resources</h3>
+
+            {% for resource in recent_resources %}
+                <div class="activity-item">
+                    <strong>{{ resource.title }}</strong>
+                    <p>{{ resource.category }}</p>
+                    <small>{{ resource.created_at|date:"d M Y" }}</small>
+                </div>
+            {% empty %}
+                <p>No resources have been added yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

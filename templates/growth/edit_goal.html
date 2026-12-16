@@ -1,0 +1,105 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Goal | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="growth-form-container">
+
+        <div class="growth-form-header">
+            <span class="growth-form-icon">🌱</span>
+            <h1>Update Your Goal</h1>
+            <p>Your journey can change as you grow. Make adjustments to keep moving forward.</p>
+        </div>
+
+        <form method="POST" class="growth-form">
+
+            {% csrf_token %}
+
+            <div class="growth-input-group">
+                <label for="title">Goal Title</label>
+                <input
+                    type="text"
+                    name="title"
+                    id="title"
+                    value="{{ goal.title }}"
+                    maxlength="200"
+                    required
+                >
+            </div>
+
+            <div class="growth-input-group">
+                <label for="description">Description</label>
+                <textarea
+                    name="description"
+                    id="description"
+                    rows="5"
+                    placeholder="Describe what you want to achieve..."
+                >{{ goal.description }}</textarea>
+            </div>
+
+            <div class="growth-input-group">
+                <label for="category">Goal Category</label>
+                <select name="category" id="category" required>
+                    {% for value, label in categories %}
+                        <option value="{{ value }}"
+                            {% if goal.category == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="growth-input-group">
+                <label for="status">Progress Status</label>
+                <select name="status" id="status" required>
+                    {% for value, label in statuses %}
+                        <option value="{{ value }}"
+                            {% if goal.status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <small>Update your current progress on this goal.</small>
+            </div>
+
+            <div class="growth-input-group">
+                <label for="target_date">Target Date <span>(Optional)</span></label>
+                <input
+                    type="date"
+                    name="target_date"
+                    id="target_date"
+                    value="{{ goal.target_date|date:'Y-m-d' }}"
+                >
+            </div>
+
+            <div class="growth-form-buttons">
+
+                <button type="submit" class="growth-button">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'growth_list' %}" class="growth-cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+        <p class="growth-form-footer">
+            Every step forward counts. Keep growing! 💚
+        </p>
+
+    </main>
+
+</body>
+</html>

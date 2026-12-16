@@ -1,0 +1,60 @@
+```django
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Journal Entry | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="journal-page">
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="journal-delete-main">
+
+        <div class="journal-delete-card">
+
+            <div class="journal-delete-icon">
+                !
+            </div>
+
+            <span class="journal-delete-label">Delete Confirmation</span>
+
+            <h1>Are you sure?</h1>
+
+            <p class="journal-delete-message">
+                You're about to delete this journal entry.
+                Please take a moment to confirm before continuing.
+            </p>
+
+            <div class="journal-delete-entry">
+                <span>ENTRY TO BE DELETED</span>
+                <h2>{{ entry.title }}</h2>
+            </div>
+
+            <p class="journal-delete-warning">
+                This action cannot be undone. Once deleted, this entry
+                will no longer be available in your journal.
+            </p>
+
+            <form method="POST" class="journal-delete-actions">
+                {% csrf_token %}
+
+                <a href="{% url 'journal_list' %}" class="journal-delete-cancel">
+                    No, Keep Entry
+                </a>
+
+                <button type="submit" class="journal-delete-confirm">
+                    Yes, Delete Entry
+                </button>
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

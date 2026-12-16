@@ -1,0 +1,340 @@
+
+/* HEARTSPACE ADMIN THEME */
+
+:root {
+    --primary: #66836f;
+    --secondary: #52715e;
+    --accent: #e8eee5;
+    --body-bg: #faf9f5;
+    --dark: #303a34;
+    --border: #e5e8e2;
+}
+
+/* Overall page */
+body {
+    background: var(--body-bg);
+    color: var(--dark);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Header */
+#header {
+    background: #52715e;
+    color: white;
+    padding: 18px 30px;
+}
+
+#branding h1,
+#branding h1 a {
+    color: white;
+    font-weight: 700;
+}
+
+/* Navigation */
+div.breadcrumbs {
+    background: #e8eee5;
+    color: #303a34;
+    padding: 12px 30px;
+}
+
+div.breadcrumbs a {
+    color: #52715e;
+}
+
+/* Main content */
+#content {
+    padding: 25px;
+}
+
+/* Dashboard modules */
+.module {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    margin-bottom: 22px;
+}
+
+.module h2,
+.module caption {
+    background: #e8eee5;
+    color: #303a34;
+    padding: 13px 16px;
+}
+
+/* Links */
+a:link,
+a:visited {
+    color: #52715e;
+}
+
+a:hover {
+    color: #303a34;
+}
+
+/* Buttons */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input {
+    background: #66836f;
+    color: white;
+    border-radius: 7px;
+    border: none;
+    padding: 9px 16px;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+.submit-row input:hover {
+    background: #52715e;
+}
+
+/* Tables */
+#result_list {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#result_list th {
+    background: #e8eee5;
+    color: #303a34;
+}
+
+/* Forms */
+.form-row {
+    padding: 12px;
+    border-bottom: 1px solid #eeeeea;
+}
+
+input,
+select,
+textarea {
+    border-radius: 5px;
+}
+
+/* Messages */
+ul.messagelist li {
+    border-radius: 7px;
+}
+
+/* Footer */
+#footer {
+    padding: 20px;
+}
+
+/* ADMIN APP SECTION VISIBILITY */
+
+#content-main .module {
+    background: #ffffff;
+    border: 1px solid #dce4da;
+    border-radius: 10px;
+}
+
+#content-main .module caption,
+#content-main .module h2 {
+    background: #52715e;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+#content-main .module table th,
+#content-main .module table td {
+    background: #ffffff;
+    color: #303a34;
+    padding: 12px;
+}
+
+#content-main .module table td a {
+    color: #52715e !important;
+    font-weight: 600;
+}
+
+#content-main .module table td a:hover {
+    color: #303a34 !important;
+    text-decoration: underline;
+}
+
+#content-main .module table tr:hover td {
+    background: #f0f4ed;
+}
+
+#content-main .addlink,
+#content-main .changelink {
+    color: #52715e !important;
+}
+/* HEARTSPACE ADMIN DASHBOARD LAYOUT */
+
+#content-main {
+    margin-top: 20px;
+}
+
+#content-main .module {
+    box-shadow: 0 3px 12px rgba(48, 58, 52, 0.06);
+    margin-bottom: 25px;
+}
+
+#content-main .module h2 {
+    padding: 16px 20px;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+#content-main .module table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+#content-main .module table tr:last-child td {
+    border-bottom: none;
+}
+
+#content-main .module table td a {
+    font-size: 14px;
+}
+
+#content-main .addlink,
+#content-main .changelink {
+    font-weight: 600;
+}
+
+#content h1 {
+    color: #303a34;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* HEARTSPACE ADMIN STATISTICS DASHBOARD */
+
+.heartspace-dashboard {
+    padding: 10px 5px 30px;
+}
+
+.dashboard-intro {
+    color: #68746b;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    border: 1px solid #e1e8df;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 14px rgba(48, 58, 52, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(48, 58, 52, 0.10);
+}
+
+.admin-stat-card h3 {
+    color: #52715e;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.admin-stat-card p {
+    color: #303a34;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.admin-stat-card a {
+    display: inline-block;
+    background: #e8eee5;
+    color: #52715e !important;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.admin-stat-card a:hover {
+    background: #52715e;
+    color: #ffffff !important;
+}
+
+@media (max-width: 700px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* HEARTSPACE RECENT ACTIVITY */
+
+.recent-activity {
+    margin-top: 40px;
+}
+
+.recent-activity h2 {
+    color: #303a34;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.activity-card {
+    background: #ffffff;
+    border: 1px solid #e1e8df;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(48, 58, 52, 0.06);
+}
+
+.activity-card h3 {
+    color: #52715e;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.activity-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item strong {
+    display: block;
+    color: #303a34;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.activity-item p {
+    color: #68746b;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.activity-item small {
+    color: #89948b;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+}

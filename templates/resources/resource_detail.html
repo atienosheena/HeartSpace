@@ -1,0 +1,59 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resource.title }} | HeartSpace</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="resource-detail-container">
+
+        <a href="{% url 'resource_list' %}" class="resource-back-link">
+            ← Back to Resources
+        </a>
+
+        <article class="resource-article">
+
+            <header class="resource-article-header">
+
+                <span class="resource-article-category">
+                    {{ resource.get_category_display }}
+                </span>
+
+                <h1>{{ resource.title }}</h1>
+
+                <p class="resource-article-intro">
+                    {{ resource.summary }}
+                </p>
+
+            </header>
+
+            <div class="resource-article-divider"></div>
+
+            <div class="resource-article-content">
+                {{ resource.content|linebreaks }}
+            </div>
+
+            <footer class="resource-article-footer">
+                <div>
+                    <span>♡</span>
+                    <p>Keep learning. Keep growing. Keep becoming a better you.</p>
+                </div>
+
+                <a href="{% url 'resource_list' %}" class="resource-back-button">
+                    Explore More Resources
+                </a>
+            </footer>
+
+        </article>
+
+    </main>
+
+</body>
+</html>

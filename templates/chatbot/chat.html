@@ -1,0 +1,135 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartSpace | AI Companion</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="chat-page">
+
+<div class="chat-layout">
+
+    <aside class="chat-sidebar">
+        <div class="chat-brand">
+            <h2>♡ HeartSpace</h2>
+            <p>Your safe space to grow.</p>
+        </div>
+
+        <a href="{% url 'start_chat' %}" class="new-chat-btn">
+            + New Conversation
+        </a>
+
+        <h4>YOUR CONVERSATIONS</h4>
+
+        <div class="conversation-list">
+            {% for session in sessions %}
+                <a href="{% url 'open_chat' session.id %}"
+                   class="conversation-link">
+                    {{ session.title|truncatechars:30 }}
+                </a>
+            {% empty %}
+                <p class="empty-conversations">
+                    No conversations yet.
+                </p>
+            {% endfor %}
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+    </aside>
+
+    <main class="chat-main">
+
+        <header class="chat-header">
+            <div>
+                <h3>AI Relationship Companion</h3>
+                <p>A safe space to talk, reflect and grow.</p>
+            </div>
+            {% include 'includes/navbar.html' %}
+        </header>
+
+        {% if active_session %}
+
+            <div class="chat-content">
+
+                {% if messages %}
+                    <div class="chat-messages">
+
+                        {% for message in messages %}
+
+                            <div class="message-row {% if message.role == 'user' %}user-row{% else %}assistant-row{% endif %}">
+
+                                <div class="message-bubble">
+
+                                    <span class="message-author">
+                                        {% if message.role == 'user' %}
+                                            You
+                                        {% else %}
+                                            HeartSpace
+                                        {% endif %}
+                                    </span>
+
+                                    <p>{{ message.content|linebreaksbr }}</p>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+                {% else %}
+                    <div class="chat-welcome">
+                        <div class="welcome-icon">♡</div>
+                        <h2>You're in a safe space.</h2>
+                        <p>Whatever is on your mind, you can talk about it here. Let's take things one step at a time.</p>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="chat-input-area">
+
+                <form method="POST" class="chat-form">
+                    {% csrf_token %}
+
+                    <textarea
+                        name="content"
+                        id="content"
+                        rows="2"
+                        placeholder="Share what's on your mind..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">Send ↑</button>
+                </form>
+
+                <p class="privacy-note">
+                    Your journal entries are private and are never automatically shared.
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <div class="chat-welcome">
+                <div class="welcome-icon">♡</div>
+                <h2>Welcome to HeartSpace.</h2>
+                <p>Start a conversation whenever you're ready. This is your space to express yourself.</p>
+                <a href="{% url 'start_chat' %}" class="new-chat-btn">
+                    Start a Conversation
+                </a>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>
