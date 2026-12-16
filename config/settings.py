@@ -4,12 +4,17 @@ import os
 from dotenv import load_dotenv
 import dj_database_url
 
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
 
-# Security
+# ==========================================
+# SECURITY SETTINGS
+# ==========================================
+
 SECRET_KEY = os.getenv('SECRET_KEY')
+
 DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
@@ -21,11 +26,25 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# Automatically include Render's assigned hostname
+RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME')
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
-    for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',')
+    for origin in os.getenv(
+        'CSRF_TRUSTED_ORIGINS',
+        ''
+    ).split(',')
     if origin.strip()
 ]
+
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    )
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
@@ -33,7 +52,10 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
 
-# Applications
+# ==========================================
+# APPLICATIONS
+# ==========================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -53,7 +75,10 @@ INSTALLED_APPS = [
 ]
 
 
-# Middleware
+# ==========================================
+# MIDDLEWARE
+# ==========================================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -69,7 +94,10 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'config.urls'
 
 
-# Templates
+# ==========================================
+# TEMPLATES
+# ==========================================
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -89,7 +117,10 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
-# Database
+# ==========================================
+# DATABASE
+# ==========================================
+
 DATABASE_URL = os.getenv('DATABASE_URL')
 
 if DATABASE_URL:
@@ -109,22 +140,36 @@ else:
     }
 
 
-# Password validation
+# ==========================================
+# PASSWORD VALIDATION
+# ==========================================
+
 AUTH_PASSWORD_VALIDATORS = []
 
 
-# Internationalization
+# ==========================================
+# INTERNATIONALIZATION
+# ==========================================
+
 LANGUAGE_CODE = 'en-us'
+
 TIME_ZONE = 'Africa/Nairobi'
+
 USE_I18N = True
+
 USE_TZ = True
 
 
-# Static files
+# ==========================================
+# STATIC FILES
+# ==========================================
+
 STATIC_URL = '/static/'
+
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
@@ -137,11 +182,22 @@ STORAGES = {
 }
 
 
-# Default primary key
+# ==========================================
+# DEFAULT PRIMARY KEY
+# ==========================================
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# Email configuration
+# ==========================================
+# EMAIL CONFIGURATION
+# ==========================================
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+# ==========================================
+# LOGIN SETTINGS
+# ==========================================
 
 LOGIN_URL = '/login/'
