@@ -30,4 +30,27 @@ jobs:
           DEBUG: 'False'
           DJANGO_SUPERUSER_USERNAME: ${{ secrets.DJANGO_SUPERUSER_USERNAME }}
           DJANGO_SUPERUSER_PASSWORD: ${{ secrets.DJANGO_SUPERUSER_PASSWORD }}
-        run: python manage.py createsuperuser --noinput
+        run: |
+          python manage.py shell <<'PY'
+          import os
+          from django.contrib.auth import get_user_model
+
+          User = get_user_model()
+
+          username = os.environ["DJANGO_SUPERUSER_USERNAME"]
+          password = os.environ["DJANGO_SUPERUSER_PASSWORD"]
+
+          if not username or not password:
+              raise SystemExit("Admin username or password is missing.")
+
+          if User.objects.filter(username=username).exists():
+              raise SystemExit("This username already exists.")
+
+          User.objects.create_superuser(
+              username=username,
+              email="",
+              password=password
+          )
+
+          print("HeartSpace administrator created successfully.")
+          PY
